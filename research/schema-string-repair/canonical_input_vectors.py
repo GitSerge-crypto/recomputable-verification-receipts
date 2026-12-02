@@ -9,6 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = Path("conformance/rvr-v0")
 ROUTES = {"rc2-frozen", "published-v0", "ucd17-v1"}
+ORDERED_KEYS = '{"｡":"a","😀":"b"}'
+ORDERED_KEYS_SHA256 = "d3de80fa0633739b82cd52ea8b5f72f67bc8b853f18a0ad984d077525df331df"
 
 # Expected bytes are fixed independently of either serializer. Each hex string is
 # the content between the JSON quotes, including a canonical escape where required.
@@ -27,7 +29,8 @@ def vectors():
         canonical = bytes.fromhex(expected_hex).decode("utf-8")
         for position, template in [("key", '{"%s":true}'), ("value", '{"k":"%s"}')]:
             yield f"{name} ({position})", template % spelling, template % canonical
-    yield "scalar key order", '{"😀":"b","｡":"a"}', '{"｡":"a","😀":"b"}'
+    yield "scalar key order", '{"😀":"b","｡":"a"}', ORDERED_KEYS
+    yield "scalar key order (escaped)", r'{"\ud83d\ude00":"b","\uff61":"a"}', ORDERED_KEYS
 
 
 def check(language, route, cases, results):
@@ -35,6 +38,8 @@ def check(language, route, cases, results):
         expected = canonical.encode("utf-8").hex()
         if actual != expected:
             raise ValueError(f"{route} / {language} / {name}: expected {expected}, got {actual}")
+        if canonical == ORDERED_KEYS and hashlib.sha256(bytes.fromhex(actual)).hexdigest() != ORDERED_KEYS_SHA256:
+            raise ValueError(f"{route} / {language} / {name}: digest differs from the ERC example")
 
 
 def replay(route, cases, stage):
