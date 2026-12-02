@@ -37,6 +37,8 @@ jobs:
           curl --fail --location https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt --output "$RUNNER_TEMP/UnicodeData-17.txt"
           python research/schema-string-repair/unicode_data_campaign.py --output "$RUNNER_TEMP/unicode"
           python research/schema-string-repair/unicode_data_oracle.py --campaign "$RUNNER_TEMP/unicode" --ucd "$RUNNER_TEMP/UnicodeData-17.txt"
+      - name: Replay ERC-8404 input escapes and Unicode key order in both adapters
+        run: python -I -B research/schema-string-repair/canonical_input_vectors.py
       - name: Check frozen identities and new package identities
         run: python research/schema-string-repair/migration_integrity.py
       - name: Replay repaired string and reference mutations
