@@ -9,3 +9,5 @@ Initial failures were harness defects, never counted as implementation findings 
 - First clean replay omitted rust_probe.rs; packaging was corrected in a new replay directory.
 
 Original source, original reports, all failed runs and the private ZIP remain unchanged. This is a newly curated publication, not a replacement of historical evidence. Public observations are exported final research results. No private author source, runner, notes, attachment or private archive is included.
+
+Publication CI attempt [46993977203](https://github.com/pipavlo82/recomputable-verification-receipts/actions/runs/46993977203), commit 331bb2aa55bd175f76e2d4c448a6013bc596c7c8, stopped during setup: Python 3.12.10 was unavailable for ubuntu-latest (Ubuntu 26.04). No research tests ran there. The workflow now explicitly uses Ubuntu 24.04 with the same Python version; test inputs and implementation were not changed.
