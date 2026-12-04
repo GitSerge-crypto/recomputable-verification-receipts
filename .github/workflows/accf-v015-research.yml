@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   replay:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       ACCF_ROOT: research/erc8523-accf-rvr-veca
